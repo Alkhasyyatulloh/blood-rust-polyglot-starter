@@ -1,0 +1,36 @@
+namespace blood_pulse
+
+pub fn page_count(rows: u64, per_page: u64) -> u64 {
+    if per_page == 0 { return 0 }
+    (rows + per_page - 1) / per_page
+}
+
+pub fn pulse_score(views: u64, likes: u64, shares: u64) -> u64 {
+    let raw = views / 100 + likes * 3 + shares * 10
+    if raw > 1000 { 1000 } else { raw }
+}
+
+pub fn report() -> str {
+    let pages = page_count(535, 25)
+    let score = pulse_score(41900, 120, 7)
+    "blood-pulse pages=${pages} score=${score}\n"
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(report())?
+}
+
+test "pagination rounds up" {
+    assert page_count(535, 25) == 22
+    assert page_count(0, 25) == 0
+    assert page_count(10, 0) == 0
+}
+
+test "pulse score is capped" {
+    assert pulse_score(41900, 120, 7) == 849
+    assert pulse_score(1000000, 1000, 1000) == 1000
+}
+
+test "report matches the Rust twin" {
+    assert report() == "blood-pulse pages=22 score=849\n"
+}
