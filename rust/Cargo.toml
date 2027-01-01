@@ -1,0 +1,8 @@
+[package]
+name = "blood-pulse-rust"
+version = "0.1.0"
+edition = "2021"
+description = "Rust twin of the Blood pulse example: same spec, same output, cross-checked."
+license = "MIT"
+
+[dependencies]
